@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جَذْل | حلويات ومخبوزات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#fbf5ed;--paper:#fffaf4;--brown:#563b2c;--muted:#927967;--gold:#bd8152;--line:#eadccd;--dark:#39271f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--brown);font-family:Alexandria,Tahoma,sans-serif}header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fffaf4ed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4;backdrop-filter:blur(10px)}.brand{font-size:25px;font-weight:800;user-select:none}.brand span{color:var(--gold)}nav button{font:inherit;border:0;background:none;padding:10px 17px;border-radius:25px;cursor:pointer;color:var(--brown)}nav button.active,nav button:hover{background:#efe1d2}.page{display:none}.page.active{display:block}
+.hero{max-width:1160px;margin:auto;padding:65px 7%;min-height:480px;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.eyebrow{color:var(--gold);font-size:13px;font-weight:700}h1{font-size:clamp(38px,5vw,60px);line-height:1.45;color:var(--dark);margin:14px 0}.hero p{color:var(--muted);line-height:2.2;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:1px solid var(--brown);border-radius:30px;padding:13px 22px;font:600 13px Alexandria;cursor:pointer;text-decoration:none;display:inline-block}.primary{background:var(--brown);color:white}.secondary{color:var(--brown)}.logo{height:310px;border:2px dashed #d9c4ae;border-radius:30px;background:linear-gradient(140deg,#f6eadc,#fffaf4);display:grid;place-content:center;text-align:center;color:#b59a81;gap:12px}.logo b{font-size:40px}
+.about{background:#f1e5d8;text-align:center;padding:60px 8%}.about h2{margin:8px}.about p{max-width:740px;margin:auto;line-height:2.2;color:#806b5a;font-size:14px}.social{text-align:center;padding:35px;background:var(--paper)}.social a{display:inline-block;margin:8px;padding:10px 20px;border:1px solid var(--line);border-radius:25px;color:var(--brown);text-decoration:none;font-size:13px}footer{text-align:center;background:var(--dark);color:#e9d8c8;padding:22px;font-size:11px;user-select:none}
+.menu{max-width:1160px;margin:auto;padding:50px 7% 75px}.heading{text-align:center;margin-bottom:28px}.heading h1{font-size:34px;margin:8px}.heading p{font-size:13px;color:var(--muted)}.search{max-width:620px;margin:0 auto 14px;position:relative}.search input{width:100%;padding:16px 48px 16px 18px;border:1px solid var(--line);border-radius:30px;background:var(--paper);font:14px Alexandria;outline:none;color:var(--brown)}.search span{position:absolute;right:18px;top:11px;font-size:23px;color:var(--muted)}.ai-bar{max-width:620px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.ai-badge{display:inline-flex;align-items:center;gap:6px;background:#f3e6d8;border:1px solid var(--line);color:var(--brown);padding:6px 12px;border-radius:20px;font-weight:600}.ai-hint{font-size:11px;color:var(--muted)}
+
+/* أزرار الفرز تحت السيرش */
+.sort-bar{max-width:620px;margin:0 auto 28px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.sort-btn{border:1px solid var(--line);background:var(--paper);color:var(--brown);padding:8px 15px;border-radius:22px;font:600 12px Alexandria;cursor:pointer;transition:.18s}
+.sort-btn:hover{background:#f3e6d8}
+.sort-btn.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}.product{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--paper);cursor:pointer;transition:.2s;position:relative}.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #563b2c18}.product img{width:100%;height:190px;object-fit:cover;display:block;background:#f2e6d9}.info{padding:16px 18px}.info-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:7px}.info h3{font-size:15px;margin:0}.tag-chip{font-size:10px;font-weight:700;padding:3px 9px;border-radius:12px;background:#f3e6d8;color:var(--brown);border:1px solid var(--line);white-space:nowrap}.tag-chip.new{background:#e8f5ee;color:#157347;border-color:#c6e6d4}.tag-chip.bestseller{background:#fff1e4;color:#9a5219;border-color:#f3d2b3}.tag-chip.featured{background:#eef1fa;color:#2c4287;border-color:#cfd8f5}.info p{font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 10px}.price{color:var(--gold);font-weight:700;font-size:12px}.empty{text-align:center;color:var(--muted);padding:30px;display:none}
+
+.modal{display:none;position:fixed;inset:0;background:#24170fc9;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalbox{background:var(--paper);width:min(520px,100%);max-height:90vh;overflow:auto;border-radius:24px;position:relative}.modalbox img{width:100%;height:250px;object-fit:cover;background:#f2e6d9}.modalbody{padding:22px}.modalbody h2{margin:0 0 10px}.modalbody p,.detail{font-size:13px;color:var(--muted);line-height:2}.detail{color:#725b49}.modalprice{color:var(--gold);font-weight:700;margin-top:12px;font-size:14px}.close{position:absolute;left:12px;top:12px;border:0;border-radius:50%;width:38px;height:38px;background:#fffaf4ed;font-size:23px;cursor:pointer;color:var(--brown);z-index:2}
+
+/* لوحة الإدارة المخفية */
+.admin-modal{z-index:20}
+.admin-box{width:min(680px,100%);padding:26px}
+.admin-title{margin:0 0 6px;font-size:20px;color:var(--dark)}
+.admin-sub{margin:0 0 18px;font-size:12px;color:var(--muted)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--brown)}
+.field input,.field textarea,.field select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:13px Alexandria;color:var(--brown);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
+.field textarea{min-height:68px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-err{color:#b42318;font-size:12px;margin:6px 0 12px;display:none}
+.admin-ok{color:#157347;font-size:12px;margin:8px 0;display:none}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-sm{border:1px solid var(--line);background:#f4e8da;color:var(--brown);border-radius:20px;padding:9px 15px;font:600 12px Alexandria;cursor:pointer}
+.btn-sm.dark{background:var(--brown);color:#fff;border-color:var(--brown)}
+.btn-sm.danger{background:#fdecea;color:#b42318;border-color:#f5c2c0}
+.admin-list{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.admin-list h3{font-size:14px;margin:0 0 12px}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:8px;flex-wrap:wrap}
+.admin-item-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.admin-item-info img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.admin-item-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-item-info small{font-size:11px;color:var(--muted)}
+.admin-item-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.quick-select{padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font:600 11px Alexandria;color:var(--brown);cursor:pointer;outline:none}
+.img-preview{width:100%;max-height:140px;object-fit:cover;border-radius:14px;margin-top:8px;display:none;border:1px solid var(--line)}
+
+@media(max-width:760px){header{padding:0 5%}.hero{grid-template-columns:1fr;padding:40px 7%;gap:25px}.logo{height:210px;grid-row:1}.hero-copy{text-align:center}.actions{justify-content:center}.grid{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.product img{height:210px}}
+</style></head>
+<body>
+<header><div class="brand" id="brandTrigger">جَذْل<span>.</span></div><nav><button id="homeTab" class="active" onclick="showPage('home')">الرئيسية</button><button id="menuTab" onclick="showPage('menu')">المنيو</button></nav></header>
+<main>
+<section id="home" class="page active"><div class="hero"><div class="hero-copy"><div class="eyebrow">نكهات متنوعة ولحظات أجمل</div><h1>من جَذْل تبدأ<br>حلاوة اللحظة</h1><p>تشكيلة من الحلويات والمخبوزات، اختيرت لتضيف لمناسباتكم وأوقاتكم لمسة لذيذة.</p><div class="actions"><button class="btn primary" onclick="showPage('menu')">افتح المنيو</button><a class="btn secondary" href="https://wa.me/966500000000" target="_blank">تواصل معنا عبر الواتساب</a></div></div><div class="logo"><b>✳</b><strong>مساحة الشعار</strong><small>أضف شعار جَذْل هنا لاحقاً</small></div></div>
+<section class="about"><div class="eyebrow">قصتنا</div><h2>من نحن</h2><p>جَذْل وجهتكم للحلويات والمخبوزات المتنوعة. نهتم بالتفاصيل والطعم الجميل، ونسعى لأن تكون منتجاتنا جزءاً من لحظاتكم السعيدة.</p></section>
+<section class="social"><h3>تابعونا على منصات التواصل</h3><a href="#">تيك توك</a><a href="#">إنستغرام</a></section></section>
+<section id="menu" class="page"><div class="menu"><div class="heading"><div class="eyebrow">تشكيلة جَذْل</div><h1>المنيو</h1><p>اضغط على أي منتج لمعرفة تفاصيله.</p><div style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap"><button type="button" class="btn-sm" onclick="copyMenuLink()">نسخ رابط المنيو المباشر</button><span id="copyLinkStatus" style="font-size:11px;color:#157347;font-weight:600"></span></div></div>
+<div class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن منتج..." oninput="filterProducts()"></div>
+<div class="ai-bar"><span class="ai-badge">✦ بحث ذكي AI</span><span class="ai-hint" id="aiStatus">يقرأ جميع المنتجات المضافة تلقائياً</span></div>
+
+<!-- أزرار الفرز تحت السيرش -->
+<div class="sort-bar" id="sortBar">
+  <button type="button" class="sort-btn active" data-sort="all" onclick="setSortFilter('all')">الكل</button>
+  <button type="button" class="sort-btn" data-sort="جديد" onclick="setSortFilter('جديد')">جديد</button>
+  <button type="button" class="sort-btn" data-sort="اكثر مبيعا" onclick="setSortFilter('اكثر مبيعا')">اكثر مبيعا</button>
+  <button type="button" class="sort-btn" data-sort="مميز" onclick="setSortFilter('مميز')">مميز</button>
+</div>
+
+<div id="catalog"><div class="grid" id="productsGrid"></div></div>
+<div class="empty" id="empty">ما لقينا منتجات تطابق بحثك أو الفرز المختار.</div></section>
+</main><footer id="footerTrigger">جميع الحقوق محفوظة © جَذْل 2026</footer>
+
+<!-- نافذة تفاصيل المنتج -->
+<div class="modal" id="modal" onclick="closeProduct(event)"><div class="modalbox" role="dialog" aria-modal="true"><button class="close" onclick="closeProduct(event)">×</button><img id="mImg" src="" alt=""><div class="modalbody"><h2 id="mTitle"></h2><p id="mDesc"></p><div class="detail"><b>المكونات:</b> <span id="mIngredients"></span></div><div class="detail"><b>الحجم:</b> <span id="mSize"></span></div><div class="modalprice" id="mPrice"></div></div></div></div>
+
+<!-- نافذة الإدارة السرية -->
+<div class="modal admin-modal" id="adminModal" onclick="closeAdmin(event)">
+  <div class="modalbox admin-box" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+    <button class="close" onclick="closeAdmin(true)">×</button>
+
+    <!-- شاشة الرمز السري -->
+    <div id="adminLockView">
+      <h2 class="admin-title">لوحة إدارة المنتجات</h2>
+      <p class="admin-sub">أدخل الرمز السري للمتابعة</p>
+      <div class="field">
+        <label for="adminPinInput">الرمز السري</label>
+        <input id="adminPinInput" type="password" inputmode="numeric" placeholder="••••••" onkeydown="if(event.key==='Enter')verifyAdminPin()">
+      </div>
+      <div class="admin-err" id="adminErr">الرمز السري غير صحيح، حاول مرة أخرى.</div>
+      <div class="admin-actions">
+        <button class="btn-sm dark" onclick="verifyAdminPin()">دخول</button>
+      </div>
+    </div>
+
+    <!-- شاشة إضافة وتعديل وحذف وفرز المنتجات -->
+    <div id="adminPanelView" style="display:none">
+      <h2 class="admin-title" id="adminFormHeading">إدارة منيو جَذْل</h2>
+      <p class="admin-sub">أضف منتجات جديدة أو عدّلها، وحدد تصنيف الفرز لكل منتج بسهولة.</p>
+
+      <div class="row2">
+        <div class="field">
+          <label>اسم المنتج *</label>
+          <input id="pName" type="text" placeholder="مثال: كوكيز بستاشيو">
+        </div>
+        <div class="field">
+          <label>السعر</label>
+          <input id="pPrice" type="text" placeholder="مثال: 45 ريال أو يحدد عند الطلب">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>تصنيف الفرز</label>
+          <select id="pBadge">
+            <option value="">بدون تصنيف</option>
+            <option value="جديد">جديد</option>
+            <option value="اكثر مبيعا">اكثر مبيعا</option>
+            <option value="مميز">مميز</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>وصف مختصر *</label>
+          <input id="pShort" type="text" placeholder="وصف يظهر على بطاقة المنتج">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>الوصف الكامل (عند فتح المنتج)</label>
+        <textarea id="pDesc" placeholder="تفاصيل إضافية عن المنتج..."></textarea>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>المكونات</label>
+          <input id="pIngredients" type="text" placeholder="دقيق، زبدة، فستق...">
+        </div>
+        <div class="field">
+          <label>الحجم / الكمية</label>
+          <input id="pSize" type="text" placeholder="بوكس 12 قطعة">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>رابط الصورة (URL)</label>
+          <input id="pImgUrl" type="url" placeholder="https://..." oninput="previewAdminImg(this.value)">
+        </div>
+        <div class="field">
+          <label>أو اختر صورة من جهازك</label>
+          <input id="pImgFile" type="file" accept="image/*" onchange="handleImageFile(event)">
+        </div>
+      </div>
+      <img id="pImgPreview" class="img-preview" alt="معاينة الصورة">
+
+      <div class="admin-ok" id="adminMsg"></div>
+      <div class="admin-actions">
+        <button type="button" class="btn-sm dark" id="saveProductBtn" onclick="saveProductForm()">+ إضافة المنتج</button>
+        <button type="button" class="btn-sm" id="cancelEditBtn" style="display:none" onclick="cancelEditProduct()">إلغاء التعديل</button>
+        <button type="button" class="btn-sm" onclick="exportUpdatedHtml()">تحميل نسخة HTML دائمة</button>
+        <button type="button" class="btn-sm" onclick="resetDefaultProducts()">استعادة الافتراضي</button>
+      </div>
+
+      <div class="admin-list">
+        <h3>المنتجات الحالية والفرز (<span id="adminCount">0</span>)</h3>
+        <div id="adminProductsList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PIN = "112233";
+const STORAGE_KEY = "jathl_products_v2";
+
+const DEFAULT_PRODUCTS = [
+  {
+    name: "كوكيز شوكولاتة",
+    short: "كوكيز بطعم الشوكولاتة الغني.",
+    desc: "كوكيز بطعم الشوكولاتة الغني.",
+    ingredients: "دقيق، زبدة، سكر، شوكولاتة.",
+    size: "تُحدد الأحجام عند الطلب.",
+    price: "السعر: يحدد عند الطلب",
+    badge: "اكثر مبيعا",
+    img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name: "كوكيز دبل شوكولاتة",
+    short: "نكهة شوكولاتة بطابع غني.",
+    desc: "كوكيز غني بنكهة الشوكولاتة.",
+    ingredients: "دقيق، زبدة، سكر، كاكاو، شوكولاتة.",
+    size: "تُحدد الأحجام عند الطلب.",
+    price: "السعر: يحدد عند الطلب",
+    badge: "مميز",
+    img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name: "كوكيز كلاسيك",
+    short: "الطعم الكلاسيكي المحبوب.",
+    desc: "كوكيز كلاسيكي مع القهوة أو الشاي.",
+    ingredients: "دقيق، زبدة، سكر، فانيلا.",
+    size: "تُحدد الأحجام عند الطلب.",
+    price: "السعر: يحدد عند الطلب",
+    badge: "",
+    img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name: "معمول تمر",
+    short: "معمول بحشوة التمر.",
+    desc: "معمول بحشوة التمر بطابع تقليدي.",
+    ingredients: "دقيق، سمن أو زبدة، تمر.",
+    size: "تتوفر أحجام حسب الطلب.",
+    price: "السعر: يحدد عند الطلب",
+    badge: "اكثر مبيعا",
+    img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name: "معمول فستق",
+    short: "معمول بحشوة الفستق.",
+    desc: "معمول بحشوة الفستق.",
+    ingredients: "دقيق، زبدة، فستق.",
+    size: "تتوفر أحجام حسب الطلب.",
+    price: "السعر: يحدد عند الطلب",
+    badge: "جديد",
+    img: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name: "معمول جوز",
+    short: "معمول بحشوة الجوز.",
+    desc: "معمول بحشوة الجوز.",
+    ingredients: "دقيق، زبدة، جوز.",
+    size: "تتوفر أحجام حسب الطلب.",
+    price: "السعر: يحدد عند الطلب",
+    badge: "",
+    img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name: "براونيز",
+    short: "قطع براونيز بطعم الكاكاو.",
+    desc: "قطع براونيز طرية بطعم الشوكولاتة.",
+    ingredients: "كاكاو، دقيق، زبدة، سكر، بيض.",
+    size: "تتوفر كقطع أو بوكس.",
+    price: "السعر: يحدد عند الطلب",
+    badge: "مميز",
+    img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name: "ميني كيك",
+    short: "كيك صغير للمناسبات والضيافة.",
+    desc: "كيك صغير مناسب للتقديم والضيافة.",
+    ingredients: "تختلف المكونات حسب النكهة.",
+    size: "تُحدد النكهة والحجم عند الطلب.",
+    price: "السعر: يحدد عند الطلب",
+    badge: "جديد",
+    img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name: "بوكس ضيافة",
+    short: "تشكيلة متنوعة للتقديم والمناسبات.",
+    desc: "بوكس يجمع تشكيلة من أصناف جَذْل.",
+    ingredients: "تختلف الأصناف والمكونات حسب البوكس.",
+    size: "تحدد محتويات البوكس وحجمه عند الطلب.",
+    price: "السعر: يحدد عند الطلب",
+    badge: "مميز",
+    img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+  }
+];
+
+function loadProducts(){
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch(e){}
+  return DEFAULT_PRODUCTS.map(item => ({ ...item }));
+}
+
+let productsState = loadProducts();
+let adminUnlocked = false;
+let uploadedBase64 = "";
+let editingIndex = null;
+let activeSort = "all";
+
+function saveProducts(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(productsState));
+  } catch(e){
+    showAdminNotice("تم التحديث في الجلسة الحالية، استخدم زر تحميل HTML لحفظها بشكل دائم.");
+  }
+}
+
+function escapeHtml(str){
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function getBadgeClass(badge){
+  if (badge === "جديد") return "tag-chip new";
+  if (badge === "اكثر مبيعا") return "tag-chip bestseller";
+  if (badge === "مميز") return "tag-chip featured";
+  return "tag-chip";
+}
+
+function renderCatalog(){
+  const fallbackImg = "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85";
+  productsGrid.innerHTML = productsState.map((p, idx) => `
+    <article class="product" data-idx="${idx}" data-name="${escapeHtml(p.name)}" onclick="openProduct(this)">
+      <img src="${escapeHtml(p.img || fallbackImg)}" alt="${escapeHtml(p.name)}" onerror="this.src='${fallbackImg}'">
+      <div class="info">
+        <div class="info-top">
+          <h3>${escapeHtml(p.name)}</h3>
+          ${p.badge ? `<span class="${getBadgeClass(p.badge)}">${escapeHtml(p.badge)}</span>` : ""}
+        </div>
+        <p>${escapeHtml(p.short)}</p>
+        <div class="price">${escapeHtml(p.price || "السعر: يحدد عند الطلب")}</div>
+      </div>
+      <div hidden class="details"
+        data-desc="${escapeHtml(p.desc || p.short)}"
+        data-ingredients="${escapeHtml(p.ingredients || "تُحدد عند الطلب")}"
+        data-size="${escapeHtml(p.size || "تُحدد عند الطلب")}">
+      </div>
+    </article>
+  `).join("");
+  filterProducts();
+  renderAdminList();
+}
+
+function renderAdminList(){
+  adminCount.textContent = productsState.length;
+  const fallbackImg = "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=300&q=80";
+  adminProductsList.innerHTML = productsState.map((p, idx) => `
+    <div class="admin-item">
+      <div class="admin-item-info">
+        <img src="${escapeHtml(p.img || fallbackImg)}" alt="" onerror="this.src='${fallbackImg}'">
+        <div>
+          <b>${escapeHtml(p.name)}</b>
+          <small>${escapeHtml(p.price || "السعر: يحدد عند الطلب")}</small>
+        </div>
+      </div>
+      <div class="admin-item-controls">
+        <select class="quick-select" title="تغيير فرز المنتج" onchange="quickChangeBadge(${idx}, this.value)">
+          <option value="" ${!p.badge ? "selected" : ""}>بدون فرز</option>
+          <option value="جديد" ${p.badge === "جديد" ? "selected" : ""}>جديد</option>
+          <option value="اكثر مبيعا" ${p.badge === "اكثر مبيعا" ? "selected" : ""}>اكثر مبيعا</option>
+          <option value="مميز" ${p.badge === "مميز" ? "selected" : ""}>مميز</option>
+        </select>
+        <button type="button" class="btn-sm" onclick="startEditProduct(${idx})">تعديل</button>
+        <button type="button" class="btn-sm danger" onclick="deleteProduct(${idx})">حذف</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function quickChangeBadge(idx, badgeVal){
+  if (!productsState[idx]) return;
+  productsState[idx].badge = badgeVal;
+  saveProducts();
+  
+function getMenuLink(){
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('page', 'menu');
+    url.hash = '#menu';
+    return url.toString();
+  } catch(e) {
+    return window.location.href.split('#')[0] + '?page=menu#menu';
+  }
+}
+
+function copyMenuLink(){
+  const link = getMenuLink();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(() => {
+      copyLinkStatus.textContent = "تم نسخ رابط المنيو!";
+      setTimeout(() => { copyLinkStatus.textContent = ""; }, 2500);
+    }).catch(() => fallbackCopy(link));
+  } else {
+    fallbackCopy(link);
+  }
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(ta);
+  copyLinkStatus.textContent = "تم نسخ رابط المنيو!";
+  setTimeout(() => { copyLinkStatus.textContent = ""; }, 2500);
+}
+
+renderCatalog();
+showPage(getInitialPage(), { syncUrl: false, scroll: false });
+  showAdminNotice(`تم تحديث فرز "${productsState[idx].name}".`);
+}
+
+function startEditProduct(idx){
+  const p = productsState[idx];
+  if (!p) return;
+  editingIndex = idx;
+  pName.value = p.name || "";
+  pPrice.value = (p.price || "").replace(/^السعر:\s*/, "");
+  pBadge.value = p.badge || "";
+  pShort.value = p.short || "";
+  pDesc.value = p.desc || "";
+  pIngredients.value = p.ingredients || "";
+  pSize.value = p.size || "";
+
+  if (p.img && p.img.startsWith("data:image")) {
+    uploadedBase64 = p.img;
+    pImgUrl.value = "";
+    pImgPreview.src = p.img;
+    pImgPreview.style.display = "block";
+  } else {
+    uploadedBase64 = "";
+    pImgUrl.value = p.img || "";
+    if (p.img) {
+      pImgPreview.src = p.img;
+      pImgPreview.style.display = "block";
+    } else {
+      pImgPreview.style.display = "none";
+    }
+  }
+  pImgFile.value = "";
+
+  adminFormHeading.textContent = `تعديل المنتج: ${p.name}`;
+  saveProductBtn.textContent = "حفظ التعديلات";
+  cancelEditBtn.style.display = "inline-block";
+  adminModal.querySelector(".modalbox").scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function cancelEditProduct(){
+  editingIndex = null;
+  pName.value = "";
+  pPrice.value = "";
+  pBadge.value = "";
+  pShort.value = "";
+  pDesc.value = "";
+  pIngredients.value = "";
+  pSize.value = "";
+  pImgUrl.value = "";
+  pImgFile.value = "";
+  uploadedBase64 = "";
+  pImgPreview.style.display = "none";
+  adminFormHeading.textContent = "إدارة منيو جَذْل";
+  saveProductBtn.textContent = "+ إضافة المنتج";
+  cancelEditBtn.style.display = "none";
+}
+
+/* اختصار الكيبورد السري: Ctrl + Shift + ` */
+let keyBuffer = "";
+let keyTimer = null;
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    modal.classList.remove("open");
+    adminModal.classList.remove("open");
+    document.body.style.overflow = "";
+    return;
+  }
+
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.code === "Backquote" || e.key === "`" || e.key === "~" || e.key === "ذ" || e.key === "ّ")) {
+    e.preventDefault();
+    openAdminModal();
+    return;
+  }
+
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag !== "input" && tag !== "textarea" && tag !== "select" && /^[0-9]$/.test(e.key)) {
+    keyBuffer += e.key;
+    clearTimeout(keyTimer);
+    keyTimer = setTimeout(() => { keyBuffer = ""; }, 1800);
+    if (keyBuffer.endsWith(ADMIN_PIN)) {
+      keyBuffer = "";
+      adminUnlocked = true;
+      openAdminModal();
+    }
+  }
+});
+
+let brandTaps = 0;
+let tapTimer = null;
+brandTrigger.addEventListener("click", () => {
+  brandTaps++;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => { brandTaps = 0; }, 1200);
+  if (brandTaps >= 5) {
+    brandTaps = 0;
+    openAdminModal();
+  }
+});
+
+function openAdminModal(){
+  adminErr.style.display = "none";
+  adminMsg.style.display = "none";
+  adminModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  if (adminUnlocked) {
+    adminLockView.style.display = "none";
+    adminPanelView.style.display = "block";
+    renderAdminList();
+  } else {
+    adminLockView.style.display = "block";
+    adminPanelView.style.display = "none";
+    adminPinInput.value = "";
+    setTimeout(() => adminPinInput.focus(), 50);
+  }
+}
+
+function closeAdmin(e){
+  if (e === true || e.target.id === "adminModal") {
+    adminModal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+}
+
+function verifyAdminPin(){
+  if (adminPinInput.value.trim() === ADMIN_PIN) {
+    adminUnlocked = true;
+    adminErr.style.display = "none";
+    adminLockView.style.display = "none";
+    adminPanelView.style.display = "block";
+    renderAdminList();
+  } else {
+    adminErr.style.display = "block";
+    adminPinInput.select();
+  }
+}
+
+function previewAdminImg(url){
+  if (url && url.trim()) {
+    uploadedBase64 = "";
+    pImgPreview.src = url.trim();
+    pImgPreview.style.display = "block";
+  } else if (!uploadedBase64) {
+    pImgPreview.style.display = "none";
+  }
+}
+
+function handleImageFile(e){
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    uploadedBase64 = ev.target.result;
+    pImgUrl.value = "";
+    pImgPreview.src = uploadedBase64;
+    pImgPreview.style.display = "block";
+  };
+  reader.readAsDataURL(file);
+}
+
+function showAdminNotice(text){
+  adminMsg.textContent = text;
+  adminMsg.style.display = "block";
+  setTimeout(() => { adminMsg.style.display = "none"; }, 3500);
+}
+
+function saveProductForm(){
+  const name = pName.value.trim();
+  const short = pShort.value.trim();
+  if (!name || !short) {
+    alert("فضلاً اكتب اسم المنتج والوصف المختصر على الأقل.");
+    return;
+  }
+
+  const priceRaw = pPrice.value.trim();
+  const price = priceRaw ? (priceRaw.startsWith("السعر") ? priceRaw : `السعر: ${priceRaw}`) : "السعر: يحدد عند الطلب";
+  const existingImg = editingIndex !== null && productsState[editingIndex] ? productsState[editingIndex].img : "";
+  const img = uploadedBase64 || pImgUrl.value.trim() || existingImg || "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85";
+
+  const productData = {
+    name,
+    short,
+    desc: pDesc.value.trim() || short,
+    ingredients: pIngredients.value.trim() || "تُحدد عند الطلب",
+    size: pSize.value.trim() || "تُحدد عند الطلب",
+    price,
+    badge: pBadge.value || "",
+    img
+  };
+
+  if (editingIndex !== null && productsState[editingIndex]) {
+    productsState[editingIndex] = productData;
+    saveProducts();
+    renderCatalog();
+    cancelEditProduct();
+    showAdminNotice("تم حفظ تعديلات المنتج بنجاح!");
+  } else {
+    productsState.unshift(productData);
+    saveProducts();
+    renderCatalog();
+    cancelEditProduct();
+    showAdminNotice("تمت إضافة المنتج بنجاح!");
+  }
+}
+
+function deleteProduct(idx){
+  const target = productsState[idx];
+  if (!target) return;
+  if (!confirm(`هل أنت متأكد من حذف "${target.name}"؟`)) return;
+  if (editingIndex === idx) cancelEditProduct();
+  productsState.splice(idx, 1);
+  saveProducts();
+  renderCatalog();
+  showAdminNotice("تم حذف المنتج.");
+}
+
+function resetDefaultProducts(){
+  if (!confirm("هل تريد استعادة قائمة المنتجات الأساسية؟")) return;
+  cancelEditProduct();
+  productsState = DEFAULT_PRODUCTS.map(item => ({ ...item }));
+  saveProducts();
+  renderCatalog();
+  showAdminNotice("تمت استعادة المنتجات الافتراضية.");
+}
+
+function exportUpdatedHtml(){
+  const rawDoc = document.documentElement.outerHTML;
+  const serialized = JSON.stringify(productsState, null, 2);
+  const updatedDoc = "<!doctype html>\n" + rawDoc.replace(
+    /const DEFAULT_PRODUCTS = \[[\s\S]*?\n\];/,
+    `const DEFAULT_PRODUCTS = ${serialized};`
+  );
+  const blob = new Blob([updatedDoc], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "jathl_store_updated.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showAdminNotice("تم تنزيل نسخة HTML محدثة بجميع منتجاتك!");
+}
+
+/* فرز وبحث المنتجات */
+function setSortFilter(sortKey){
+  activeSort = sortKey;
+  document.querySelectorAll(".sort-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.sort === sortKey);
+  });
+  filterProducts();
+}
+
+function normalizeText(text){
+  return (text || "")
+    .toLowerCase()
+    .replace(/[أإآا]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function filterProducts(){
+  const q = normalizeText(search.value);
+  const terms = q.split(" ").filter(Boolean);
+  const cards = [...document.querySelectorAll(".product")];
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const idx = Number(card.dataset.idx);
+    const p = productsState[idx] || {};
+
+    const matchesSort = (activeSort === "all") || ((p.badge || "") === activeSort);
+
+    const haystack = normalizeText([
+      p.name,
+      p.short,
+      p.desc,
+      p.ingredients,
+      p.size,
+      p.price,
+      p.badge,
+      card.textContent
+    ].join(" "));
+
+    const matchesSearch = !terms.length || terms.every(term => haystack.includes(term));
+
+    const show = matchesSort && matchesSearch;
+    card.style.display = show ? "" : "none";
+    if (show) visibleCount++;
+  });
+
+  empty.style.display = visibleCount ? "none" : "block";
+  const sortLabel = activeSort === "all" ? "الكل" : activeSort;
+  if (q) {
+    aiStatus.textContent = `فرز: ${sortLabel} | بحث عن "${search.value.trim()}" (${visibleCount})`;
+  } else {
+    aiStatus.textContent = `فرز: ${sortLabel} (${visibleCount} منتج)`;
+  }
+}
+
+function showPage(p, opts = {}){
+  const targetPage = (p === 'menu') ? 'menu' : 'home';
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById(targetPage).classList.add('active');
+  homeTab.classList.toggle('active', targetPage==='home');
+  menuTab.classList.toggle('active', targetPage==='menu');
+  if (opts.syncUrl !== false) {
+    try {
+      const url = new URL(window.location.href);
+      if (targetPage === 'menu') {
+        url.searchParams.set('page', 'menu');
+        url.hash = '#menu';
+      } else {
+        url.searchParams.delete('page');
+        url.hash = '';
+      }
+      history.replaceState(null, '', url.toString());
+    } catch(e) {}
+  }
+  if (opts.scroll !== false) {
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+function getInitialPage(){
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('page') === 'menu') return 'menu';
+  } catch(e) {}
+  const h = (window.location.hash || '').toLowerCase();
+  if (h === '#menu' || h === '#/menu' || h === '#menu-page') return 'menu';
+  return 'home';
+}
+
+window.addEventListener('hashchange', () => {
+  showPage(getInitialPage(), { syncUrl: false });
+});
+function openProduct(c){let d=c.querySelector('.details'),i=c.querySelector('img');mImg.src=i.src;mImg.alt=i.alt;mTitle.textContent=c.querySelector('h3').textContent;mDesc.textContent=d.dataset.desc;mIngredients.textContent=d.dataset.ingredients;mSize.textContent=d.dataset.size;mPrice.textContent=c.querySelector('.price').textContent;modal.classList.add('open');document.body.style.overflow='hidden';}
+function closeProduct(e){if(e.target.id==='modal'||e.target.classList.contains('close')){modal.classList.remove('open');document.body.style.overflow='';}}
+
+renderCatalog();
+</script></body></html>
